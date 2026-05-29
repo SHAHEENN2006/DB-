@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Neon Quiz Pro</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-card">
+        <h2>DATABASE EXAM</h2>
+        <p>Enter your name to unlock the terminal</p>
+        <input type="text" id="usernameInput" class="name-input" placeholder="Your Name..." autocomplete="off">
+        <button type="button" class="start-btn" onclick="startQuiz()">ACCESS TERMINAL</button>
+    </div>
+</div>
+
+<div class="exam-container" id="examContainer">
+    <div class="exam-header">
+        <div class="user-greeting" id="greetingText">Welcome</div>
+        <div style="margin-top: 5px; color: var(--text-muted);" id="progressText">Progress: 0 / 24 solved</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div id="scoreBanner" class="score-banner">
+        <h2 id="finalScoreText" style="margin:0 0 10px 0;"></h2>
+        <div id="finalPercentText" style="font-size: 18px;"></div>
+        <div id="emailStatus" style="margin-top: 10px; font-size: 14px; font-style: italic;"></div>
+    </div>
+
+    <form id="quizForm">
+        <div class="question-card">
+            <div class="question-text">1. A comprehensive set of programs that manage and control the database is .........................</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q1_A"><input type="radio" name="q1" value="A" onchange="updateProgress()"> A) Information Systems</label>
+                <label class="option-label" id="label_q1_B"><input type="radio" name="q1" value="B" onchange="updateProgress()"> B) Management Systems</label>
+                <label class="option-label" id="label_q1_C"><input type="radio" name="q1" value="C" onchange="updateProgress()"> C) Knowledge Systems</label>
+                <label class="option-label" id="label_q1_D"><input type="radio" name="q1" value="D" onchange="updateProgress()"> D) Database Management System</label>
+            </div>
+            <div class="feedback-text" id="feed_q1"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">2. In Entity-Relationship Diagram (ERD), this shape [Rectangle] represents:</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q2_A"><input type="radio" name="q2" value="A" onchange="updateProgress()"> A) Attributes</label>
+                <label class="option-label" id="label_q2_B"><input type="radio" name="q2" value="B" onchange="updateProgress()"> B) Entities</label>
+                <label class="option-label" id="label_q2_C"><input type="radio" name="q2" value="C" onchange="updateProgress()"> C) Relationships</label>
+                <label class="option-label" id="label_q2_D"><input type="radio" name="q2" value="D" onchange="updateProgress()"> D) Unique Attribute</label>
+            </div>
+            <div class="feedback-text" id="feed_q2"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">3. In Entity-Relationship Diagram (ERD), this shape [Oval/Ellipse] represents:</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q3_A"><input type="radio" name="q3" value="A" onchange="updateProgress()"> A) Attributes</label>
+                <label class="option-label" id="label_q3_B"><input type="radio" name="q3" value="B" onchange="updateProgress()"> B) Entities</label>
+                <label class="option-label" id="label_q3_C"><input type="radio" name="q3" value="C" onchange="updateProgress()"> C) Relationships</label>
+                <label class="option-label" id="label_q3_D"><input type="radio" name="q3" value="D" onchange="updateProgress()"> D) Unique Attribute</label>
+            </div>
+            <div class="feedback-text" id="feed_q3"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">4. In Entity-Relationship Diagram (ERD), this shape [Diamond] represents:</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q4_A"><input type="radio" name="q4" value="A" onchange="updateProgress()"> A) Attributes</label>
+                <label class="option-label" id="label_q4_B"><input type="radio" name="q4" value="B" onchange="updateProgress()"> B) Entities</label>
+                <label class="option-label" id="label_q4_C"><input type="radio" name="q4" value="C" onchange="updateProgress()"> C) Relationships</label>
+                <label class="option-label" id="label_q4_D"><input type="radio" name="q4" value="D" onchange="updateProgress()"> D) Unique Attribute</label>
+            </div>
+            <div class="feedback-text" id="feed_q4"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">5. In Entity-Relationship Diagram (ERD), this shape [Underlined Oval] represents:</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q5_A"><input type="radio" name="q5" value="A" onchange="updateProgress()"> A) Attributes</label>
+                <label class="option-label" id="label_q5_B"><input type="radio" name="q5" value="B" onchange="updateProgress()"> B) Entities</label>
+                <label class="option-label" id="label_q5_C"><input type="radio" name="q5" value="C" onchange="updateProgress()"> C) Relationships</label>
+                <label class="option-label" id="label_q5_D"><input type="radio" name="q5" value="D" onchange="updateProgress()"> D) Unique Attribute</label>
+            </div>
+            <div class="feedback-text" id="feed_q5"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">6. ......................... connects entities.</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q6_A"><input type="radio" name="q6" value="A" onchange="updateProgress()"> A) Attribute</label>
+                <label class="option-label" id="label_q6_B"><input type="radio" name="q6" value="B" onchange="updateProgress()"> B) Entity</label>
+                <label class="option-label" id="label_q6_C"><input type="radio" name="q6" value="C" onchange="updateProgress()"> C) Relationship</label>
+                <label class="option-label" id="label_q6_D"><input type="radio" name="q6" value="D" onchange="updateProgress()"> D) Metadata</label>
+            </div>
+            <div class="feedback-text" id="feed_q6"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">7. ......................... is the core component of the DBMS system responsible for interacting with the file system.</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q7_A"><input type="radio" name="q7" value="A" onchange="updateProgress()"> A) Hardware</label>
+                <label class="option-label" id="label_q7_B"><input type="radio" name="q7" value="B" onchange="updateProgress()"> B) Storage Engine</label>
+                <label class="option-label" id="label_q7_C"><input type="radio" name="q7" value="C" onchange="updateProgress()"> C) System Software</label>
+                <label class="option-label" id="label_q7_D"><input type="radio" name="q7" value="D" onchange="updateProgress()"> D) Application Software</label>
+            </div>
+            <div class="feedback-text" id="feed_q7"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">8. A comma is placed between each .........................</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q8_A"><input type="radio" name="q8" value="A" onchange="updateProgress()"> A) Two statements</label>
+                <label class="option-label" id="label_q8_B"><input type="radio" name="q8" value="B" onchange="updateProgress()"> B) Two records</label>
+                <label class="option-label" id="label_q8_C"><input type="radio" name="q8" value="C" onchange="updateProgress()"> C) Two fields</label>
+                <label class="option-label" id="label_q8_D"><input type="radio" name="q8" value="D" onchange="updateProgress()"> D) All of the above</label>
+            </div>
+            <div class="feedback-text" id="feed_q8"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">9. The semicolon is placed .........................</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q9_A"><input type="radio" name="q9" value="A" onchange="updateProgress()"> A) At the end of each SQL line</label>
+                <label class="option-label" id="label_q9_B"><input type="radio" name="q9" value="B" onchange="updateProgress()"> B) At the end of each field</label>
+                <label class="option-label" id="label_q9_C"><input type="radio" name="q9" value="C" onchange="updateProgress()"> C) At the end of each statement</label>
+                <label class="option-label" id="label_q9_D"><input type="radio" name="q9" value="D" onchange="updateProgress()"> D) At the end of SQL clauses</label>
+            </div>
+            <div class="feedback-text" id="feed_q9"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">10. The second stage is converting the Entity-Relationship Diagram (ERD) into .........................</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q10_A"><input type="radio" name="q10" value="A" onchange="updateProgress()"> A) Tables</label>
+                <label class="option-label" id="label_q10_B"><input type="radio" name="q10" value="B" onchange="updateProgress()"> B) Logical Relationships</label>
+                <label class="option-label" id="label_q10_C"><input type="radio" name="q10" value="C" onchange="updateProgress()"> C) Queries</label>
+                <label class="option-label" id="label_q10_D"><input type="radio" name="q10" value="D" onchange="updateProgress()"> D) A and B</label>
+            </div>
+            <div class="feedback-text" id="feed_q10"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">11. ......................... is a specialized programming language for managing databases.</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q11_A"><input type="radio" name="q11" value="A" onchange="updateProgress()"> A) C</label>
+                <label class="option-label" id="label_q11_B"><input type="radio" name="q11" value="B" onchange="updateProgress()"> B) C++</label>
+                <label class="option-label" id="label_q11_C"><input type="radio" name="q11" value="C" onchange="updateProgress()"> C) Java</label>
+                <label class="option-label" id="label_q11_D"><input type="radio" name="q11" value="D" onchange="updateProgress()"> D) SQL</label>
+            </div>
+            <div class="feedback-text" id="feed_q11"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">12. ......................... is the set of commands used to define and modify the overall structure of the database</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q12_A"><input type="radio" name="q12" value="A" onchange="updateProgress()"> A) Data Definition Language</label>
+                <label class="option-label" id="label_q12_B"><input type="radio" name="q12" value="B" onchange="updateProgress()"> B) Query Language</label>
+                <label class="option-label" id="label_q12_C"><input type="radio" name="q12" value="C" onchange="updateProgress()"> C) Programming Language</label>
+                <label class="option-label" id="label_q12_D"><input type="radio" name="q12" value="D" onchange="updateProgress()"> D) None of the above</label>
+            </div>
+            <div class="feedback-text" id="feed_q12"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">13. Data Manipulation Language (DML) is a part of .........................</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q13_A"><input type="radio" name="q13" value="A" onchange="updateProgress()"> A) Access Permissions</label>
+                <label class="option-label" id="label_q13_B"><input type="radio" name="q13" value="B" onchange="updateProgress()"> B) Storage Engine</label>
+                <label class="option-label" id="label_q13_C"><input type="radio" name="q13" value="C" onchange="updateProgress()"> C) Query Processor</label>
+                <label class="option-label" id="label_q13_D"><input type="radio" name="q13" value="D" onchange="updateProgress()"> D) Query Language</label>
+            </div>
+            <div class="feedback-text" id="feed_q13"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">14. Data Control Language (DCL) is responsible for .........................</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q14_A"><input type="radio" name="q14" value="A" onchange="updateProgress()"> A) Access Permissions</label>
+                <label class="option-label" id="label_q14_B"><input type="radio" name="q14" value="B" onchange="updateProgress()"> B) Storage Engine</label>
+                <label class="option-label" id="label_q14_C"><input type="radio" name="q14" value="C" onchange="updateProgress()"> C) Query Processor</label>
+                <label class="option-label" id="label_q14_D"><input type="radio" name="q14" value="D" onchange="updateProgress()"> D) Query Language</label>
+            </div>
+            <div class="feedback-text" id="feed_q14"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">15. To rename a field, use .........................</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q15_A"><input type="radio" name="q15" value="A" onchange="updateProgress()"> A) &Pi;</label>
+                <label class="option-label" id="label_q15_B"><input type="radio" name="q15" value="B" onchange="updateProgress()"> B) &sigma;</label>
+                <label class="option-label" id="label_q15_C"><input type="radio" name="q15" value="C" onchange="updateProgress()"> C) &rho;</label>
+                <label class="option-label" id="label_q15_D"><input type="radio" name="q15" value="D" onchange="updateProgress()"> D) &Join;</label>
+            </div>
+            <div class="feedback-text" id="feed_q15"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">16. ......................... is one of the main advantages of using a database</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q16_A"><input type="radio" name="q16" value="A" onchange="updateProgress()"> A) Slow data retrieval</label>
+                <label class="option-label" id="label_q16_B"><input type="radio" name="q16" value="B" onchange="updateProgress()"> B) High data redundancy</label>
+                <label class="option-label" id="label_q16_C"><input type="radio" name="q16" value="C" onchange="updateProgress()"> C) Efficient storage and fast data retrieval</label>
+                <label class="option-label" id="label_q16_D"><input type="radio" name="q16" value="D" onchange="updateProgress()"> D) Manual data processing</label>
+            </div>
+            <div class="feedback-text" id="feed_q16"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">17. In an ERD, a relationship represents .........................</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q17_A"><input type="radio" name="q17" value="A" onchange="updateProgress()"> A) A column in a table</label>
+                <label class="option-label" id="label_q17_B"><input type="radio" name="q17" value="B" onchange="updateProgress()"> B) A connection between two entities</label>
+                <label class="option-label" id="label_q17_C"><input type="radio" name="q17" value="C" onchange="updateProgress()"> C) A primary key in a table</label>
+                <label class="option-label" id="label_q17_D"><input type="radio" name="q17" value="D" onchange="updateProgress()"> D) A specific data type</label>
+            </div>
+            <div class="feedback-text" id="feed_q17"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">18. Which of the following tables exist in the school database</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q18_A"><input type="radio" name="q18" value="A" onchange="updateProgress()"> A) Students, Teachers, Subjects</label>
+                <label class="option-label" id="label_q18_B"><input type="radio" name="q18" value="B" onchange="updateProgress()"> B) Students, Administrators, Classes</label>
+                <label class="option-label" id="label_q18_C"><input type="radio" name="q18" value="C" onchange="updateProgress()"> C) Students, Staff, Grades</label>
+                <label class="option-label" id="label_q18_D"><input type="radio" name="q18" value="D" onchange="updateProgress()"> D) Teachers, Staff, Fields</label>
+            </div>
+            <div class="feedback-text" id="feed_q18"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">19. Referential integrity in the database is maintained by .........................</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q19_A"><input type="radio" name="q19" value="A" onchange="updateProgress()"> A) Views and indexes</label>
+                <label class="option-label" id="label_q19_B"><input type="radio" name="q19" value="B" onchange="updateProgress()"> B) Queries and stored procedures</label>
+                <label class="option-label" id="label_q19_C"><input type="radio" name="q19" value="C" onchange="updateProgress()"> C) Functions and triggers</label>
+                <label class="option-label" id="label_q19_D"><input type="radio" name="q19" value="D" onchange="updateProgress()"> D) Primary Keys (PK) and Foreign Keys (FK)</label>
+            </div>
+            <div class="feedback-text" id="feed_q19"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">20. ......................... is an example of a field constraint</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q20_A"><input type="radio" name="q20" value="A" onchange="updateProgress()"> A) Using passwords for user authentication</label>
+                <label class="option-label" id="label_q20_B"><input type="radio" name="q20" value="B" onchange="updateProgress()"> B) Setting a column as NOT NULL or UNIQUE</label>
+                <label class="option-label" id="label_q20_C"><input type="radio" name="q20" value="C" onchange="updateProgress()"> C) Assigning data types like INT or VARCHAR</label>
+                <label class="option-label" id="label_q20_D"><input type="radio" name="q20" value="D" onchange="updateProgress()"> D) Writing SQL queries</label>
+            </div>
+            <div class="feedback-text" id="feed_q20"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">21. A One-to-One (1:1) relationship in a database is .........................</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q21_A"><input type="radio" name="q21" value="A" onchange="updateProgress()"> A) Each record in the first entity is related to multiple records in the second entity</label>
+                <label class="option-label" id="label_q21_B"><input type="radio" name="q21" value="B" onchange="updateProgress()"> B) Each record in both entities can be linked to multiple records in the other entity</label>
+                <label class="option-label" id="label_q21_C"><input type="radio" name="q21" value="C" onchange="updateProgress()"> C) Each record in the first entity is related to only one record in the second entity, and vice versa</label>
+                <label class="option-label" id="label_q21_D"><input type="radio" name="q21" value="D" onchange="updateProgress()"> D) There is no relationship between entities</label>
+            </div>
+            <div class="feedback-text" id="feed_q21"></div>
+        </div>
+
+        <div class="reference-section">
+            <h4 style="margin:0; color: var(--neon-blue);">Based on the following tables schema:</h4>
+            <table class="schema-table">
+                <tr><th>Table Name</th><th>Columns</th></tr>
+                <tr><td><strong>Suppliers</strong></td><td>Supplier Code, Supplier Name, Phone, Address</td></tr>
+                <tr><td><strong>Parts</strong></td><td>Part Number, Part Name, Color</td></tr>
+                <tr><td><strong>Price List</strong></td><td>Supplier Code, Part Number, Price</td></tr>
+            </table>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">22. [Price List] &longrightarrow; Suppliers ([Supplier Code]) &Join; ــــــــــــــــــــ (Part Number) Parts. It is called .........................</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q22_A"><input type="radio" name="q22" value="A" onchange="updateProgress()"> A) Union &cup;</label>
+                <label class="option-label" id="label_q22_B"><input type="radio" name="q22" value="B" onchange="updateProgress()"> B) Intersection &cap;</label>
+                <label class="option-label" id="label_q22_C"><input type="radio" name="q22" value="C" onchange="updateProgress()"> C) Difference &minus;</label>
+                <label class="option-label" id="label_q22_D"><input type="radio" name="q22" value="D" onchange="updateProgress()"> D) Join</label>
+            </div>
+            <div class="feedback-text" id="feed_q22"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">23. Get supplier names who supply all parts.</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q23_A"><input type="radio" name="q23" value="A" onchange="updateProgress()"> A) &Pi;<sub>(Supplier Name)</sub>(&sigma;<sub>(Part Name)</sub>([Price List]))</label>
+                <label class="option-label" id="label_q23_B"><input type="radio" name="q23" value="B" onchange="updateProgress()"> B) &sigma;<sub>(Supplier Name)</sub>(Suppliers)</label>
+                <label class="option-label" id="label_q23_C"><input type="radio" name="q23" value="C" onchange="updateProgress()"> C) &Pi;<sub>(Supplier Name)</sub>(Suppliers)</label>
+                <label class="option-label" id="label_q23_D"><input type="radio" name="q23" value="D" onchange="updateProgress()"> D) &Pi;<sub>(Supplier Name)</sub>(Suppliers) &divide; &Pi;<sub>(Part Number)</sub>(Parts)</label>
+            </div>
+            <div class="feedback-text" id="feed_q23"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">24. SQL to show supplier names:</div>
+            <div class="options-grid">
+                <label class="option-label" id="label_q24_A"><input type="radio" name="q24" value="A" onchange="updateProgress()"> A) Select [Supplier Names] From Suppliers ;</label>
+                <label class="option-label" id="label_q24_B"><input type="radio" name="q24" value="B" onchange="updateProgress()"> B) Select (Supplier Names) From Supplier ;</label>
+                <label class="option-label" id="label_q24_C"><input type="radio" name="q24" value="C" onchange="updateProgress()"> C) Select (Supplier Name) From Suppliers ;</label>
+                <label class="option-label" id="label_q24_D"><input type="radio" name="q24" value="D" onchange="updateProgress()"> D) Select (Supplier Name From Suppliers ;</label>
+            </div>
+            <div class="feedback-text" id="feed_q24"></div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="gradeAndSend()">SUBMIT & SEND</button>
+    </form>
+</div>
+
+<script src="JAVA.JS"></script>
+
+</body>
+</html>
